@@ -42,6 +42,7 @@ export async function escolherOfertas(quantidade = config.produtosPorEnvio) {
   const candidatos = new Map();
 
   for (const palavra of palavras) {
+    await new Promise((r) => setTimeout(r, 2000)); // pausa entre buscas para a Shopee não recusar
     try {
       const ofertas = await buscarOfertas(palavra, { sortType: 2 });
       for (const p of ofertas) {
