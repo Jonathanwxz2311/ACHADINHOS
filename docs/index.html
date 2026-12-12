@@ -1,111 +1,608 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Achadinhos</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Achadinhos">
-<meta name="theme-color" content="#ee4d2d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%230b0d10%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22>🛍️</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23c8f53a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22>🛍️</text></svg>">
 <style>
-  *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f1ec;margin:0;color:#1b1b1b}
-  .wrap{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:380px 1fr;gap:24px}
-  @media(max-width:860px){.wrap{grid-template-columns:1fr;padding:12px;gap:14px}.cal{position:static}}
-  h1{font-size:22px;margin:0 0 4px} .sub{color:#666;font-size:14px;margin:0 0 16px}
-  .cal{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px #0001;align-self:start;position:sticky;top:20px}
-  .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .nav b{font-size:17px}
-  .nav button{border:0;background:#f0ece6;border-radius:8px;width:36px;height:36px;font-size:18px;cursor:pointer}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-  .dow{font-size:12px;color:#888;padding:4px 0;font-weight:600}
-  .dia{aspect-ratio:1;border:0;border-radius:10px;background:#faf8f5;cursor:pointer;font-size:14px;position:relative;color:#bbb}
-  .dia.tem{background:#fff3e8;color:#1b1b1b;font-weight:600}
-  .dia.tem::after{content:attr(data-n);position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:10px;background:#ee4d2d;color:#fff;border-radius:6px;padding:0 5px;line-height:15px}
-  .dia.hoje{outline:2px solid #ee4d2d}
-  .dia.sel{background:#ee4d2d;color:#fff}
-  .dia.sel::after{background:#fff;color:#ee4d2d}
-  .dia.vazio{visibility:hidden}
-  .legend{font-size:12px;color:#777;margin-top:12px}
-  .titulo-dia{font-size:20px;margin:0 0 14px}
-  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px #0001;display:flex;flex-direction:column}
-  .card.enviado{opacity:.55}
-  .hora{background:#1b1b1b;color:#fff;font-weight:700;padding:8px 14px;font-size:14px;display:flex;justify-content:space-between}
-  .card img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
-  .corpo{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .previa{background:#d9fdd3;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;word-break:break-word}
-  .previa a{color:#027eb5}
-  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-  .botoes button,.botoes a{flex:1;border:0;border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
-  .copiar{background:#25d366;color:#fff} .copiar.ok{background:#128c7e}
-  .sec{background:#f0ece6;color:#1b1b1b}
-  small{color:#888}
-  .vazio-msg{background:#fff;border-radius:16px;padding:40px;text-align:center;color:#777}
-</style></head><body>
-<div class="wrap">
-  <div>
-    <div class="cal">
-      <h1>🛍️ Achadinhos</h1>
-      <p class="sub">Clique numa data para ver as ofertas</p>
-      <div class="nav"><button id="ant">‹</button><b id="mes"></b><button id="prox">›</button></div>
-      <div class="grid" id="grid"></div>
-      <p class="legend">🟠 = dia com ofertas · o número mostra quantas</p>
+:root{
+  --bg:#0b0d10; --s1:#15181d; --s2:#1e2228; --s3:#272c33; --line:rgba(255,255,255,.07);
+  --tx:#f2f4f5; --mut:#8b939c; --ac:#c8f53a; --ac2:#8fd14f; --ink:#0b0d10; --red:#ff5c7a; --blue:#3b82f6;
+  --r:22px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input{font:inherit}
+.app{max-width:480px;margin:0 auto;padding:calc(14px + var(--safe-t)) 18px calc(120px + var(--safe-b))}
+.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 18px}
+.top h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin:0}
+.top .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.icon-btn{width:44px;height:44px;border-radius:50%;background:var(--s2);display:grid;place-items:center;border:1px solid var(--line)}
+.icon-btn svg{width:20px;height:20px}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{border-radius:var(--r);padding:20px;background:linear-gradient(135deg,#d6ff4f 0%,#a8e63d 45%,#5fbf4a 100%);color:var(--ink);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(10px)}
+.hero .lbl{font-size:13px;font-weight:600;opacity:.75}
+.hero .val{font-size:38px;font-weight:750;letter-spacing:-1px;margin:6px 0 2px}
+.hero .meta{font-size:13px;font-weight:600;opacity:.8}
+.hero .lock{position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 22px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stat .lbl{color:var(--mut);font-size:12px}
+.stat .v{font-size:24px;font-weight:700;margin-top:4px}
+.stat .v small{font-size:13px;color:var(--mut);font-weight:500}
+
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 12px}
+.sec h2{font-size:17px;margin:0;font-weight:650}
+.sec span,.sec button{color:var(--mut);font-size:13px}
+
+/* offer card */
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;transition:opacity .3s,transform .3s}
+.card.novo{border-color:rgba(200,245,58,.55);box-shadow:0 0 0 3px rgba(200,245,58,.08)}
+.card.saindo{opacity:0;transform:translateX(40px)}
+.o-top{display:flex;gap:12px}
+.o-img{width:88px;height:88px;border-radius:16px;object-fit:cover;background:var(--s3);flex:none}
+.o-info{min-width:0;flex:1;display:flex;flex-direction:column}
+.o-nome{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.o-preco{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.o-preco b{font-size:19px;color:var(--ac)}
+.o-preco s{color:var(--mut);font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(200,245,58,.14);color:var(--ac)}
+.chip.red{background:rgba(255,92,122,.14);color:var(--red)}
+.chip.gray{background:var(--s3);color:var(--mut)}
+.o-meta{color:var(--mut);font-size:12px;margin-top:4px}
+.legenda{margin-top:12px;background:#0f1a12;border:1px solid rgba(143,209,79,.18);border-radius:14px;padding:11px 12px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;max-height:86px;overflow:hidden;position:relative;color:#dfe8d7}
+.legenda::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,#0f1a12)}
+.legenda.aberta{max-height:none}
+.legenda.aberta::after{display:none}
+.legenda a{color:#7cc6ff}
+.ver{color:var(--mut);font-size:12px;margin-top:6px;display:inline-block}
+.acoes{display:flex;gap:8px;margin-top:12px}
+.btn{color:var(--tx);text-decoration:none;flex:1;height:48px;border-radius:14px;font-weight:650;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--s2);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--ac);color:var(--ink);border:0}
+.btn.pri.ok{background:#e9ffb0}
+.btn.sq{flex:0 0 48px}
+.btn:active{transform:scale(.97)}
+
+.vazio{text-align:center;padding:36px 20px;background:var(--s1);border:1px dashed rgba(255,255,255,.12);border-radius:var(--r);color:var(--mut);font-size:14px;line-height:1.5}
+.vazio .em{font-size:38px;display:block;margin-bottom:8px}
+.vazio b{color:var(--tx)}
+
+/* calendar */
+.cal{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:18px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav b{font-size:16px}
+.cal-nav .icon-btn{width:38px;height:38px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.dow{font-size:11px;color:var(--mut);padding:4px 0;font-weight:600}
+.dia{aspect-ratio:1;border-radius:12px;font-size:14px;color:#5b636c;position:relative;background:transparent}
+.dia.tem{color:var(--tx);background:var(--s2);font-weight:600}
+.dia.tem::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.dia.hoje{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.dia.sel{background:var(--ac);color:var(--ink)}
+.dia.sel::after{background:var(--ink)}
+
+/* tabs pills */
+.pills{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.pills button{flex:1;height:38px;border-radius:999px;font-size:14px;color:var(--mut);font-weight:600}
+.pills button.on{background:var(--s3);color:var(--tx)}
+
+/* history */
+.busca{width:100%;height:48px;border-radius:14px;background:var(--s1);border:1px solid var(--line);color:var(--tx);padding:0 16px;margin-bottom:14px;outline:none}
+.busca:focus{border-color:rgba(200,245,58,.5)}
+.h-dia{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin:16px 4px 8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:8px}
+.row img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--s3);flex:none}
+.row .t{flex:1;min-width:0}
+.row .t div{font-size:14px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{color:var(--mut);font-size:12px}
+.row .p{text-align:right;font-weight:650;font-size:14px}
+.row .p small{display:block;color:var(--mut);font-weight:500;font-size:11px}
+.mini{width:36px;height:36px;border-radius:50%;background:var(--s2);display:grid;place-items:center;flex:none}
+.mini svg{width:16px;height:16px}
+
+/* painel */
+.bars{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:14px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;border-radius:8px;background:linear-gradient(var(--s3),var(--s2));min-height:4px}
+.bars .b.max i{background:linear-gradient(var(--ac),var(--ac2))}
+.bars .b span{font-size:10px;color:var(--mut)}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.box h3{margin:0;font-size:14px;color:var(--mut);font-weight:600}
+.box .big{font-size:26px;font-weight:700;margin-top:4px}
+.hb{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.hb .l{width:96px;color:var(--mut);flex:none}
+.hb .bar{flex:1;height:10px;border-radius:6px;background:var(--s2);overflow:hidden}
+.hb .bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.hb .n{width:70px;text-align:right;font-weight:600}
+.nota{color:var(--mut);font-size:12.5px;line-height:1.5}
+.link-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:var(--tx);text-decoration:none;font-weight:600;font-size:14px;margin-top:12px}
+
+/* nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));width:min(452px,calc(100% - 28px));height:72px;border-radius:26px;background:rgba(21,24,29,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:0 8px;z-index:20;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--mut);width:58px}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--tx)}
+.nav button.on svg{color:var(--ac)}
+.fab{width:58px!important;height:58px;border-radius:50%;background:var(--ac)!important;color:var(--ink)!important;display:grid!important;place-items:center;margin-top:-30px;box-shadow:0 8px 28px rgba(200,245,58,.35);border:5px solid var(--bg)!important;box-sizing:content-box}
+.fab svg{width:26px!important;height:26px!important}
+.fab.girando svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* sheet */
+.veu{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;opacity:0;pointer-events:none;transition:.25s}
+.veu.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(480px,100%);background:var(--s1);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + var(--safe-b));z-index:31;transition:transform .3s cubic-bezier(.2,.8,.2,1);border-top:1px solid var(--line);max-height:90vh;overflow:auto}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .alca{width:40px;height:5px;border-radius:3px;background:var(--s3);margin:0 auto 16px}
+.sheet h3{margin:0 0 6px;font-size:20px}
+.sheet p{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 16px}
+.qtd{display:flex;gap:8px;margin-bottom:18px}
+.qtd button{flex:1;height:52px;border-radius:16px;background:var(--s2);border:1px solid var(--line);font-size:17px;font-weight:700}
+.qtd button.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:600}
+.campo input{width:100%;height:50px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:var(--tx);padding:0 14px;outline:none}
+.passos{margin:4px 0 16px;padding:0;list-style:none}
+.passos li{display:flex;gap:12px;align-items:center;padding:10px 0;color:var(--mut);font-size:14px}
+.passos li i{width:26px;height:26px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.passos li.feito{color:var(--tx)}
+.passos li.feito i{background:var(--ac);color:var(--ink)}
+.passos li.agora{color:var(--tx)}
+.passos li.agora i{border:2px solid var(--ac);border-top-color:transparent;animation:spin 1s linear infinite;background:none}
+.barra{height:6px;border-radius:4px;background:var(--s2);overflow:hidden;margin-bottom:8px}
+.barra i{display:block;height:100%;width:0;background:var(--ac);transition:width .6s}
+
+.toast{position:fixed;left:50%;top:calc(14px + var(--safe-t));transform:translate(-50%,-20px);background:#f2f4f5;color:var(--ink);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;opacity:0;pointer-events:none;transition:.25s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:#3a7d0a;font-weight:750}
+.aviso{display:flex;gap:10px;align-items:flex-start;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);color:#cfe0ff;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:14px}
+.aviso b{color:#fff}
+.carreg{display:grid;place-items:center;height:50vh;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ INÍCIO ============ -->
+  <section class="view on" id="v-inicio">
+    <div class="top">
+      <div><h1>Achadinhos</h1><div class="sub" id="sub-inicio">Carregando…</div></div>
+      <button class="icon-btn" onclick="abrirConfig()" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-  </div>
-  <div id="painel"></div>
+    <div id="hero"></div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">Para enviar</div><div class="v" id="st-pend">–</div></div>
+      <div class="stat"><div class="lbl">Enviadas hoje</div><div class="v" id="st-hoje">–</div></div>
+    </div>
+    <div class="sec"><h2>Ofertas para enviar</h2><button onclick="recarregar(true)">↻ Atualizar</button></div>
+    <div id="lista-pend"></div>
+  </section>
+
+  <!-- ============ DATAS ============ -->
+  <section class="view" id="v-datas">
+    <div class="top"><div><h1>Datas</h1><div class="sub">Ofertas geradas por dia</div></div></div>
+    <div class="cal">
+      <div class="cal-nav">
+        <button class="icon-btn" onclick="mudarMes(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <b id="cal-mes"></b>
+        <button class="icon-btn" onclick="mudarMes(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="grid7" id="cal-grid"></div>
+    </div>
+    <div class="sec"><h2 id="dia-titulo"></h2><span id="dia-qtd"></span></div>
+    <div id="lista-dia"></div>
+  </section>
+
+  <!-- ============ HISTÓRICO ============ -->
+  <section class="view" id="v-hist">
+    <div class="top"><div><h1>Histórico</h1><div class="sub" id="sub-hist">Produtos já enviados</div></div></div>
+    <input class="busca" id="busca" placeholder="🔎  Buscar produto…" oninput="desenharHist()">
+    <div id="lista-hist"></div>
+  </section>
+
+  <!-- ============ PAINEL ============ -->
+  <section class="view" id="v-painel">
+    <div class="top"><div><h1>Painel Shopee</h1><div class="sub" id="sub-painel">Vendas e comissões</div></div>
+      <button class="icon-btn" onclick="atualizarPainel()" aria-label="Atualizar painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></button>
+    </div>
+    <div id="painel"></div>
+  </section>
 </div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="on" data-v="inicio" onclick="ir('inicio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-v="datas" onclick="ir('datas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Datas</button>
+  <button class="fab" id="fab" onclick="abrirGerar()" aria-label="Gerar mais ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-v="hist" onclick="ir('hist')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</button>
+  <button data-v="painel" onclick="ir('painel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
+</nav>
+
+<div class="veu" id="veu" onclick="fecharSheets()"></div>
+
+<!-- SHEET: gerar -->
+<div class="sheet" id="sh-gerar">
+  <div class="alca"></div>
+  <div id="gerar-form">
+    <h3>Gerar mais ofertas</h3>
+    <p>O robô busca na Shopee produtos novos de casa, Natal e utilidades. Nunca repete um produto que já saiu.</p>
+    <div class="qtd" id="qtd">
+      <button data-q="2">2</button><button data-q="4" class="on">4</button><button data-q="6">6</button><button data-q="8">8</button>
+    </div>
+    <button class="btn pri" style="width:100%" onclick="gerar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>Buscar ofertas</button>
+  </div>
+  <div id="gerar-prog" style="display:none">
+    <h3>Buscando ofertas…</h3>
+    <p>Leva cerca de 1 a 2 minutos. Pode fechar esta janela — avisamos quando chegar.</p>
+    <div class="barra"><i id="barra"></i></div>
+    <ul class="passos" id="passos">
+      <li><i>1</i>Ligando o robô na nuvem</li>
+      <li><i>2</i>Buscando produtos na Shopee</li>
+      <li><i>3</i>Escolhendo os melhores e criando legendas</li>
+      <li><i>4</i>Salvando no seu app</li>
+    </ul>
+    <button class="btn" style="width:100%" onclick="fecharSheets()">Fechar</button>
+  </div>
+</div>
+
+<!-- SHEET: config -->
+<div class="sheet" id="sh-config">
+  <div class="alca"></div>
+  <h3>Configurações</h3>
+  <p>Fica salvo só neste celular.</p>
+  <div class="campo"><label>Chave do GitHub (para o botão ＋ e o "Enviei")</label><input id="cfg-token" type="password" placeholder="github_pat_…" autocomplete="off"></div>
+  <div class="campo"><label>Senha do painel de vendas</label><input id="cfg-senha" type="password" placeholder="A mesma do SENHA_PAINEL" autocomplete="off"></div>
+  <button class="btn pri" style="width:100%" onclick="salvarConfig()">Salvar</button>
+  <p style="margin-top:16px;font-size:12.5px">Como criar a chave: GitHub ➜ Settings ➜ Developer settings ➜ Fine-grained tokens ➜ Generate. Repositório: só <b>ACHADINHOS</b>. Permissões: <b>Actions</b> e <b>Contents</b> como <b>Read and write</b>.</p>
+</div>
+
+<div class="toast" id="toast"><span id="toast-txt"></span><button id="toast-btn"></button></div>
+
 <script>
-const DIAS = {"2026-12-12":[{"horario":"09:00","nome":"Tapioqueira Prática  2 em 1 Peneira + Armazenador de Tapioca Sem Sujeira na Cozinha - SHEFA","preco":23.33,"desconto":74,"comissao":0.22,"imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-m8jni71uan8184","palavra":"escorredor","link":"https://s.shopee.com.br/20xkZUxln7","legenda":"✨ *Achado imperdível!*\n\n🛍️ *Tapioqueira Prática 2 em 1 Peneira + Armazenador de Tapioca Sem Sujeira na Cozinha - SHEFA*\n\n❌ De: ~R$ 89,73~\n✅ Por: *R$ 23,33*\n💥 Tá com *74% OFF*!\n⭐ 4,9  |  📦 +4 mil vendidos\n\n🔗 *Aproveite aqui:*\nhttps://s.shopee.com.br/20xkZUxln7\n\n⚠️ _Preço e estoque podem mudar a qualquer momento._"},{"horario":"12:00","nome":"1/2/5 Pcs Colorido Fio Fada 2M Com Luzes Led Fada Para Decoração De Casa e Natal Festa","preco":10.29,"desconto":66,"comissao":0.23,"imagem":"https://cf.shopee.com.br/file/sg-11134201-825ao-mu7dow70hmgw59","palavra":"decoração natal","link":"https://s.shopee.com.br/AUwIh7RPZZ","legenda":"🏠 *Achadinho pra casa!*\n\n🛍️ *1/2/5 Pcs Colorido Fio Fada 2M Com Luzes Led Fada Para Decoração De Casa e Natal Festa*\n\n❌ De: ~R$ 30,26~\n✅ Por: *R$ 10,29*\n💥 Tá com *66% OFF*!\n⭐ 4,8  |  📦 +8 mil vendidos\n\n🛒 *Garanta o seu:*\nhttps://s.shopee.com.br/AUwIh7RPZZ\n\n⚠️ _Preço e estoque podem mudar a qualquer momento._"},{"horario":"18:00","nome":"Garrafa Térmica WATERSY 500ml - 48h Frio! Perfeita para Academia, Futebol e Dia a Dia⚽🏋️","preco":27.98,"desconto":76,"comissao":0.13,"imagem":"https://cf.shopee.com.br/file/br-11134207-820lb-msl12l6zbq4k5a","palavra":"garrafa termica","link":"https://s.shopee.com.br/50bM90mDBL","legenda":"🏠 *Achadinho pra casa!*\n\n🛍️ *Garrafa Térmica WATERSY 500ml - 48h Frio! Perfeita para Academia, Futebol e Dia a Dia⚽🏋️*\n\n❌ De: ~R$ 116,58~\n✅ Por: *R$ 27,98*\n📉 Baixou *76%*!\n⭐ 5,0  |  📦 +5 mil vendidos\n\n🛒 *Garanta o seu:*\nhttps://s.shopee.com.br/50bM90mDBL\n\n⚠️ _Preço e estoque podem mudar a qualquer momento._"},{"horario":"21:00","nome":"Laço Veludo Grande Para Enfeite Arvore de Natal Vermelho Decoração Luxo Alta Qualidade Laço Gigante Estruturado","preco":19.99,"desconto":72,"comissao":0.12,"imagem":"https://cf.shopee.com.br/file/br-11134207-820m0-mvc1r4bmxwcj06","palavra":"enfeites natal","link":"https://s.shopee.com.br/LpWaR47Cn","legenda":"🛒 *Vale a pena conferir:*\n\n🛍️ *Laço Veludo Grande Para Enfeite Arvore de Natal Vermelho Decoração Luxo Alta Qualidade La…*\n\n❌ De: ~R$ 71,39~\n✅ Por: *R$ 19,99*\n💥 Tá com *72% OFF*!\n⭐ 4,9  |  📦 +3 mil vendidos\n\n🛒 *Garanta o seu:*\nhttps://s.shopee.com.br/LpWaR47Cn\n\n⚠️ _Preço e estoque podem mudar a qualquer momento._"}]};
-const HOJE = '2026-12-12';
-let sel = DIAS[HOJE] ? HOJE : (Object.keys(DIAS).sort().pop() || HOJE);
-let ref = new Date(sel + 'T12:00:00');
+const REPO = 'Jonathanwxz2311/ACHADINHOS';
+const API = 'https://api.github.com/repos/' + REPO;
+const TZ = 'America/Sao_Paulo';
 
-const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const previa = t => esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g,'$1<i>$2</i>').replace(/~([^~\n]+)~/g,'<s>$1</s>').replace(/(https?:\/\/\S+)/g,'<a href="$1" target="_blank">$1</a>').replace(/\n/g,'<br>');
-const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let enviados = {}; try { enviados = JSON.parse(localStorage.getItem('achadinhos-enviados')||'{}'); } catch {}
-const salvarEnv = () => { try { localStorage.setItem('achadinhos-enviados', JSON.stringify(enviados)); } catch {} };
+// ---------- estado ----------
+let D = { ofertas: [], relatorio: null, atualizadoEm: 0 };
+let ENV = {}; let ENV_SHA = null;
+let REL = null; let periodo = 30;
+let novos = new Set();
+let selData = null; let refMes = new Date();
 
-function desenharCal(){
-  const y = ref.getFullYear(), m = ref.getMonth();
-  document.getElementById('mes').textContent = cap(ref.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
-  const g = document.getElementById('grid'); g.innerHTML = '';
-  ['D','S','T','Q','Q','S','S'].forEach(d => g.insertAdjacentHTML('beforeend','<div class="dow">'+d+'</div>'));
-  const ini = new Date(y,m,1).getDay(), total = new Date(y,m+1,0).getDate();
-  for (let i=0;i<ini;i++) g.insertAdjacentHTML('beforeend','<button class="dia vazio"></button>');
-  for (let d=1; d<=total; d++){
-    const k = iso(new Date(y,m,d)); const n = (DIAS[k]||[]).length;
-    const b = document.createElement('button');
-    b.className = 'dia' + (n?' tem':'') + (k===HOJE?' hoje':'') + (k===sel?' sel':'');
-    b.textContent = d; if(n) b.dataset.n = n;
-    b.onclick = () => { sel = k; desenharCal(); desenharPainel(); if (innerWidth < 860) document.getElementById('painel').scrollIntoView({behavior:'smooth'}); };
-    g.appendChild(b);
+const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+const token = () => ls.get('ach_token');
+const $ = (id) => document.getElementById(id);
+const esc = (s='') => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl = (v) => (v||0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const isoDe = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit' }).format(d);
+const HOJE = () => isoDe(new Date());
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const fmtDia = (iso, o={ weekday:'long', day:'numeric', month:'long' }) => cap(new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', o));
+const hora = (ts) => new Date(ts).toLocaleTimeString('pt-BR', { timeZone: TZ, hour:'2-digit', minute:'2-digit' });
+
+// ---------- GitHub API ----------
+function hdr(extra={}) { return { Authorization: 'Bearer ' + token(), 'X-GitHub-Api-Version': '2022-11-28', ...extra }; }
+async function lerArquivo(caminho) {
+  if (token()) {
+    const r = await fetch(`${API}/contents/${caminho}?ref=main&t=${Date.now()}`, { headers: hdr({ Accept: 'application/vnd.github+json' }), cache: 'no-store' });
+    if (r.status === 404) return { json: null, sha: null };
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    const j = await r.json();
+    let texto;
+    if (j.content) texto = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')), c => c.charCodeAt(0)));
+    else {
+      const raw = await fetch(`${API}/contents/${caminho}?ref=main&t=${Date.now()}`, { headers: hdr({ Accept: 'application/vnd.github.raw+json' }), cache: 'no-store' });
+      texto = await raw.text();
+    }
+    return { json: JSON.parse(texto), sha: j.sha };
+  }
+  const r = await fetch(caminho.replace('docs/','') + '?t=' + Date.now(), { cache: 'no-store' });
+  return { json: r.ok ? await r.json() : null, sha: null };
+}
+async function gravarEnviados(mudanca) {
+  for (let i = 0; i < 3; i++) {
+    const atual = await lerArquivo('docs/enviados.json');
+    const obj = { ...(atual.json || {}) }; mudanca(obj);
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+    const r = await fetch(`${API}/contents/docs/enviados.json`, { method: 'PUT', headers: hdr({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ message: 'Marca ofertas enviadas', content: btoa(bin), sha: atual.sha || undefined }) });
+    if (r.ok) { ENV = obj; return true; }
+    if (![409, 422].includes(r.status)) throw new Error('GitHub ' + r.status);
+  }
+  throw new Error('conflito ao salvar');
+}
+
+// ---------- carregar ----------
+async function recarregar(avisar) {
+  try {
+    const [d, e] = await Promise.all([lerArquivo('docs/dados.json'), lerArquivo('docs/enviados.json')]);
+    if (d.json) D = d.json;
+    ENV = e.json || {};
+    if (!D.ofertas) D.ofertas = [];
+    desenharTudo();
+    if (avisar) toast('Atualizado');
+    abrirRelatorio();
+  } catch (err) {
+    $('sub-inicio').textContent = 'Erro ao carregar: ' + err.message;
+    if (avisar) toast('Não consegui atualizar');
+  }
+}
+function desenharTudo() { desenharInicio(); desenharCal(); desenharDia(); desenharHist(); }
+
+// ---------- legenda (pré-visualização com formatação do WhatsApp) ----------
+const previa = (t) => esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g,'$1<i>$2</i>').replace(/~([^~\n]+)~/g,'<s>$1</s>').replace(/(https?:\/\/\S+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+
+function cardOferta(o, opts={}) {
+  const enviada = ENV[o.id];
+  const antigo = o.desconto > 0 ? o.preco / (1 - o.desconto/100) : 0;
+  return `<div class="card ${novos.has(o.id)?'novo':''}" id="c-${esc(o.id)}">
+    <div class="o-top">
+      <img class="o-img" src="${esc(o.imagem||'')}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div class="o-info">
+        <div class="o-nome">${esc(o.nome)}</div>
+        <div class="o-meta">${novos.has(o.id)?'<span class="chip">NOVA</span> ':''}${enviada?`<span class="chip gray">✓ enviada ${hora(enviada)}</span>`:''} ⭐ ${(o.nota||0).toFixed(1).replace('.',',')} · ${(o.comissao*100).toFixed(0)}% comissão</div>
+        <div class="o-preco"><b>${brl(o.preco)}</b>${antigo?`<s>${brl(antigo)}</s><span class="chip red">-${Math.round(o.desconto)}%</span>`:''}</div>
+      </div>
+    </div>
+    <div class="legenda" id="lg-${esc(o.id)}">${previa(o.legenda)}</div>
+    <button class="ver" onclick="this.previousElementSibling.classList.toggle('aberta');this.textContent=this.textContent.includes('Ver')?'Recolher legenda':'Ver legenda completa'">Ver legenda completa</button>
+    <div class="acoes">
+      <button class="btn pri" onclick="copiar('${esc(o.id)}', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar</button>
+      ${enviada ? `<button class="btn" onclick="desfazer('${esc(o.id)}')">↩︎ Desfazer</button>`
+                : `<button class="btn" onclick="marcar('${esc(o.id)}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Enviei</button>`}
+      <a class="btn sq" href="${esc(o.link)}" target="_blank" rel="noopener" aria-label="Abrir na Shopee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    </div>
+  </div>`;
+}
+
+// ---------- INÍCIO ----------
+function desenharInicio() {
+  const pend = D.ofertas.filter(o => !ENV[o.id]).sort((a,b) => (b.lote||0) - (a.lote||0));
+  const hoje = HOJE();
+  const enviadasHoje = Object.values(ENV).filter(ts => isoDe(new Date(ts)) === hoje).length;
+  $('st-pend').innerHTML = pend.length;
+  $('st-hoje').innerHTML = enviadasHoje;
+  $('sub-inicio').textContent = fmtDia(hoje);
+  $('lista-pend').innerHTML = pend.length ? pend.map(o => cardOferta(o)).join('')
+    : `<div class="vazio"><span class="em">🎉</span><b>Tudo enviado!</b><br>Toque no <b>＋</b> lá embaixo para buscar ofertas novas.</div>`;
+  desenharHero();
+}
+function desenharHero() {
+  if (REL) {
+    const lim = Date.now() - 30*864e5;
+    const cs = REL.conversoes.filter(c => c.t >= lim && !/CANCEL|INVALID/i.test(c.status));
+    const com = cs.reduce((s,c) => s + c.comissao, 0);
+    const hojeCs = cs.filter(c => isoDe(new Date(c.t)) === HOJE()).length;
+    $('hero').innerHTML = `<div class="hero" onclick="ir('painel')"><div class="lock"><div class="lbl">Comissão · últimos 30 dias</div><div class="val">${brl(com)}</div><div class="meta">${cs.length} pedido${cs.length===1?'':'s'}${hojeCs?` · ${hojeCs} hoje`:''} · toque para ver o painel</div></div></div>`;
+  } else {
+    const total = D.ofertas.length;
+    $('hero').innerHTML = `<div class="hero"><div class="lock"><div class="lbl">Ofertas geradas no total</div><div class="val">${total}</div><div class="meta">${Object.keys(ENV).length} já enviadas no grupo</div></div></div>`;
   }
 }
 
-function desenharPainel(){
-  const p = document.getElementById('painel');
-  const titulo = cap(new Date(sel+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
-  const lista = DIAS[sel] || [];
-  if (!lista.length){ p.innerHTML = '<h2 class="titulo-dia">'+titulo+'</h2><div class="vazio-msg">Nenhuma oferta gerada neste dia.<br><br>Para gerar as de hoje, dê dois cliques em <b>GERAR-OFERTAS-AGORA</b>.</div>'; return; }
-  p.innerHTML = '<h2 class="titulo-dia">'+titulo+'</h2><div class="lista">' + lista.map((o,i) => {
-    const id = sel+'-'+i, env = enviados[id];
-    return '<div class="card'+(env?' enviado':'')+'" id="c'+i+'">'+
-      '<div class="hora"><span>⏰ Postar às '+o.horario+'</span><span>'+(env?'✅ Enviado':'')+'</span></div>'+
-      '<img src="'+esc(o.imagem||'')+'" alt="" loading="lazy">'+
-      '<div class="corpo"><div class="previa">'+previa(o.legenda)+'</div>'+
-      '<small>Comissão: '+(o.comissao*100).toFixed(1).replace('.',',')+'% · busca: "'+esc(o.palavra)+'"</small>'+
-      '<div class="botoes"><button class="copiar" onclick="copiar('+i+',this)">📋 Copiar legenda</button>'+
-      '<a class="sec" href="'+esc(o.imagem||'#')+'" target="_blank">🖼️ Imagem</a>'+
-      '<button class="sec" onclick="marcar('+i+')">'+(env?'↩️ Desmarcar':'✔️ Já enviei')+'</button></div></div></div>';
-  }).join('') + '</div>';
+async function copiar(id, btn) {
+  const o = D.ofertas.find(x => x.id === id); if (!o) return;
+  try { await navigator.clipboard.writeText(o.legenda); }
+  catch { const t = document.createElement('textarea'); t.value = o.legenda; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.classList.add('ok'); const h = btn.innerHTML; btn.innerHTML = '✓ Copiada!';
+  setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = h; }, 1800);
+  if (!ENV[id]) toast('Legenda copiada', 'Marcar enviada', () => marcar(id));
+  else toast('Legenda copiada');
+}
+async function marcar(id) {
+  if (!token()) return pedirToken('Para marcar como enviada, adicione a chave do GitHub.');
+  const card = $('c-' + id); if (card) card.classList.add('saindo');
+  try {
+    await gravarEnviados(o => { o[id] = Date.now(); });
+    novos.delete(id);
+    setTimeout(desenharTudo, 250);
+    toast('Movida para o histórico', 'Desfazer', () => desfazer(id));
+  } catch (e) { if (card) card.classList.remove('saindo'); toast('Erro ao salvar: ' + e.message); }
+}
+async function desfazer(id) {
+  if (!token()) return pedirToken();
+  try { await gravarEnviados(o => { delete o[id]; }); desenharTudo(); toast('Voltou para "Para enviar"'); }
+  catch (e) { toast('Erro: ' + e.message); }
 }
 
-async function gravar(t){ try{ await navigator.clipboard.writeText(t); return true; } catch { const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); const ok=document.execCommand('copy'); x.remove(); return ok; } }
-async function copiar(i,b){ if(await gravar(DIAS[sel][i].legenda)){ b.textContent='✅ Copiado!'; b.classList.add('ok'); setTimeout(()=>{b.textContent='📋 Copiar legenda'; b.classList.remove('ok')},2000);} }
-function marcar(i){ const id=sel+'-'+i; if(enviados[id]) delete enviados[id]; else enviados[id]=1; salvarEnv(); desenharPainel(); }
+// ---------- DATAS ----------
+function mudarMes(n) { refMes = new Date(refMes.getFullYear(), refMes.getMonth() + n, 1); desenharCal(); }
+function desenharCal() {
+  const porDia = {}; D.ofertas.forEach(o => porDia[o.data] = (porDia[o.data]||0) + 1);
+  if (!selData) { selData = porDia[HOJE()] ? HOJE() : (Object.keys(porDia).sort().pop() || HOJE()); refMes = new Date(selData + 'T12:00:00'); }
+  const y = refMes.getFullYear(), m = refMes.getMonth();
+  $('cal-mes').textContent = cap(refMes.toLocaleDateString('pt-BR', { month:'long', year:'numeric' }));
+  let h = ['D','S','T','Q','Q','S','S'].map(d => `<div class="dow">${d}</div>`).join('');
+  const ini = new Date(y, m, 1).getDay(), tot = new Date(y, m+1, 0).getDate();
+  for (let i = 0; i < ini; i++) h += '<div></div>';
+  for (let d = 1; d <= tot; d++) {
+    const k = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    h += `<button class="dia ${porDia[k]?'tem':''} ${k===HOJE()?'hoje':''} ${k===selData?'sel':''}" onclick="selData='${k}';desenharCal();desenharDia()">${d}</button>`;
+  }
+  $('cal-grid').innerHTML = h;
+}
+function desenharDia() {
+  const lista = D.ofertas.filter(o => o.data === selData).sort((a,b) => (b.lote||0)-(a.lote||0));
+  $('dia-titulo').textContent = fmtDia(selData, { weekday:'short', day:'numeric', month:'long' });
+  const env = lista.filter(o => ENV[o.id]).length;
+  $('dia-qtd').textContent = lista.length ? `${lista.length} ofertas · ${env} enviadas` : '';
+  $('lista-dia').innerHTML = lista.length ? lista.map(o => cardOferta(o)).join('') : `<div class="vazio"><span class="em">📅</span>Nenhuma oferta gerada neste dia.</div>`;
+}
 
-document.getElementById('ant').onclick = () => { ref = new Date(ref.getFullYear(), ref.getMonth()-1, 1); desenharCal(); };
-document.getElementById('prox').onclick = () => { ref = new Date(ref.getFullYear(), ref.getMonth()+1, 1); desenharCal(); };
-desenharCal(); desenharPainel();
-</script></body></html>
+// ---------- HISTÓRICO ----------
+function desenharHist() {
+  const q = ($('busca').value || '').toLowerCase();
+  const lista = D.ofertas.filter(o => ENV[o.id] && o.nome.toLowerCase().includes(q)).sort((a,b) => ENV[b.id] - ENV[a.id]);
+  $('sub-hist').textContent = `${Object.keys(ENV).length} produtos enviados`;
+  if (!lista.length) { $('lista-hist').innerHTML = `<div class="vazio"><span class="em">🕘</span>${q ? 'Nada encontrado.' : 'Quando você tocar em <b>Enviei</b>, o produto aparece aqui.'}</div>`; return; }
+  let h = '', ult = '';
+  for (const o of lista) {
+    const dia = isoDe(new Date(ENV[o.id]));
+    if (dia !== ult) { h += `<div class="h-dia">${dia === HOJE() ? 'Hoje' : fmtDia(dia, { weekday:'short', day:'numeric', month:'short' })}</div>`; ult = dia; }
+    h += `<div class="row"><img src="${esc(o.imagem||'')}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div class="t"><div>${esc(o.nome)}</div><small>Enviada às ${hora(ENV[o.id])}</small></div>
+      <div class="p">${brl(o.preco)}<small>${o.desconto?'-'+Math.round(o.desconto)+'%':''}</small></div>
+      <button class="mini" onclick="copiarHist('${esc(o.id)}')" aria-label="Copiar de novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>`;
+  }
+  $('lista-hist').innerHTML = h;
+}
+async function copiarHist(id) {
+  const o = D.ofertas.find(x => x.id === id);
+  try { await navigator.clipboard.writeText(o.legenda); toast('Legenda copiada'); } catch { toast('Não consegui copiar'); }
+}
+
+// ---------- PAINEL ----------
+const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function abrirRelatorio() {
+  const senha = ls.get('ach_senha');
+  if (!D.relatorio || !senha) { REL = null; desenharPainel(); desenharHero(); return; }
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+    const chave = await crypto.subtle.deriveKey({ name:'PBKDF2', salt: b64(D.relatorio.salt), iterations:150000, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    const plano = await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64(D.relatorio.iv) }, chave, b64(D.relatorio.dados));
+    REL = JSON.parse(new TextDecoder().decode(plano));
+  } catch { REL = { erro: true }; }
+  if (REL.erro) { const e = REL; REL = null; desenharPainel('senha'); desenharHero(); return; }
+  desenharPainel(); desenharHero();
+}
+function rotSub(s) { if (!s) return 'Sem Sub ID'; if (/^d\d{4}$/.test(s)) return `Lote ${s.slice(3)}/${s.slice(1,3)}`; if (/^h\d{2}$/.test(s)) return `Horário ${s.slice(1)}h`; return s; }
+function rotStatus(s) { if (/COMPLET/i.test(s)) return ['Concluído','']; if (/CANCEL|INVALID/i.test(s)) return ['Cancelado','red']; return ['Pendente','gray']; }
+function desenharPainel(motivo) {
+  const el = $('painel');
+  if (!REL) {
+    const semDados = !D.relatorio;
+    el.innerHTML = `<div class="vazio"><span class="em">🔒</span>${motivo==='senha' ? '<b>Senha do painel incorreta.</b><br>Confira em Configurações.' :
+      semDados ? '<b>Painel ainda não ativado.</b><br>Crie o segredo <b>SENHA_PAINEL</b> no GitHub e depois coloque a mesma senha nas Configurações (⚙️).' :
+      '<b>Painel protegido por senha.</b><br>Coloque a senha nas Configurações (⚙️) para ver suas vendas.'}</div>
+      <button class="btn pri" style="width:100%;margin-top:12px" onclick="abrirConfig()">Abrir configurações</button>`;
+    return;
+  }
+  const lim = Date.now() - periodo*864e5;
+  const todas = REL.conversoes.filter(c => c.t >= lim);
+  const validas = todas.filter(c => !/CANCEL|INVALID/i.test(c.status));
+  const com = validas.reduce((s,c) => s + c.comissao, 0);
+  const vendas = validas.reduce((s,c) => s + c.valor, 0);
+  const itens = validas.reduce((s,c) => s + c.itens.reduce((a,i)=>a+i.qtd,0), 0);
+  const concl = validas.filter(c => /COMPLET/i.test(c.status)).reduce((s,c)=>s+c.comissao,0);
+
+  // por dia
+  const nDias = periodo === 7 ? 7 : 14;
+  const dias = []; for (let i = nDias-1; i >= 0; i--) { const d = new Date(Date.now() - i*864e5); dias.push({ k: isoDe(d), lbl: periodo===7 ? d.toLocaleDateString('pt-BR',{weekday:'short',timeZone:TZ}).slice(0,3) : d.toLocaleDateString('pt-BR',{day:'numeric',timeZone:TZ}), v: 0 }); }
+  validas.forEach(c => { const x = dias.find(d => d.k === isoDe(new Date(c.t))); if (x) x.v += c.comissao; });
+  const maxD = Math.max(...dias.map(d => d.v), 0.01);
+  const iMax = dias.findIndex(d => d.v === maxD);
+
+  // por sub id
+  const subs = {}; validas.forEach(c => { const k = rotSub(c.subId); subs[k] = (subs[k]||0) + c.comissao; });
+  const subsArr = Object.entries(subs).sort((a,b) => b[1]-a[1]).slice(0, 6); const maxS = Math.max(...subsArr.map(s=>s[1]), 0.01);
+
+  // top produtos
+  const prods = {}; validas.forEach(c => c.itens.forEach(i => { const p = prods[i.id] ||= { nome: i.nome, img: i.img, qtd: 0, com: 0, valor: 0 }; p.qtd += i.qtd; p.com += i.comissao; p.valor += i.valor; }));
+  const top = Object.values(prods).sort((a,b) => b.com - a.com).slice(0, 5);
+
+  $('sub-painel').textContent = 'Atualizado ' + new Date(REL.geradoEm).toLocaleString('pt-BR', { timeZone: TZ, day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  el.innerHTML = `
+    <div class="pills">${[7,30,60].map(p => `<button class="${p===periodo?'on':''}" onclick="periodo=${p};desenharPainel()">${p} dias</button>`).join('')}</div>
+    <div class="hero"><div class="lock"><div class="lbl">Comissão estimada · ${periodo} dias</div><div class="val">${brl(com)}</div><div class="meta">${brl(concl)} já concluída · ${brl(com-concl)} pendente</div></div></div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">Pedidos</div><div class="v">${validas.length}</div></div>
+      <div class="stat"><div class="lbl">Itens vendidos</div><div class="v">${itens}</div></div>
+      <div class="stat"><div class="lbl">Total vendido</div><div class="v" style="font-size:20px">${brl(vendas)}</div></div>
+      <div class="stat"><div class="lbl">Cancelados</div><div class="v">${todas.length - validas.length}</div></div>
+    </div>
+    <div class="box"><h3>Comissão por dia</h3><div class="bars">${dias.map((d,i) => `<div class="b ${i===iMax && d.v>0?'max':''}"><i style="height:${Math.max(4, d.v/maxD*120)}px"></i><span>${esc(d.lbl)}</span></div>`).join('')}</div></div>
+    <div class="box"><h3>Por lote / Sub ID</h3>${subsArr.length ? subsArr.map(([k,v]) => `<div class="hb"><span class="l">${esc(k)}</span><span class="bar"><i style="width:${v/maxS*100}%"></i></span><span class="n">${brl(v)}</span></div>`).join('') : '<p class="nota" style="margin-top:10px">Sem vendas no período.</p>'}</div>
+    <div class="box"><h3>Produtos que mais renderam</h3>${top.length ? top.map(p => `<div class="row" style="background:var(--s2);margin-top:10px"><img src="${esc(p.img||'')}" alt="" referrerpolicy="no-referrer"><div class="t"><div>${esc(p.nome)}</div><small>${p.qtd} vendido${p.qtd===1?'':'s'} · ${brl(p.valor)}</small></div><div class="p" style="color:var(--ac)">${brl(p.com)}</div></div>`).join('') : '<p class="nota" style="margin-top:10px">Sem vendas no período.</p>'}</div>
+    <div class="box"><h3>Últimos pedidos</h3>${todas.slice().sort((a,b)=>b.t-a.t).slice(0,8).map(c => { const [s,cl] = rotStatus(c.status); return `<div class="row" style="background:var(--s2);margin-top:10px"><img src="${esc(c.itens[0]?.img||'')}" alt="" referrerpolicy="no-referrer"><div class="t"><div>${esc(c.itens[0]?.nome || 'Pedido')}</div><small>${new Date(c.t).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · <span class="chip ${cl}">${s}</span></small></div><div class="p">${brl(c.comissao)}</div></div>`; }).join('') || '<p class="nota" style="margin-top:10px">Nenhum pedido ainda.</p>'}</div>
+    <div class="box"><h3>Cliques nos links</h3><p class="nota" style="margin-top:8px">A API da Shopee não informa o número de cliques — só os cliques que viraram pedido (${todas.length} no período). O total de cliques fica no painel de afiliado.</p><a class="link-btn" href="https://affiliate.shopee.com.br/" target="_blank" rel="noopener">Abrir painel de afiliado ↗</a></div>`;
+}
+async function atualizarPainel() {
+  if (!token()) return pedirToken();
+  await disparar({ apenas_relatorio: 'true' }, 'Atualizando painel…');
+}
+
+// ---------- GERAR ----------
+let qtdSel = 4;
+$('qtd').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; qtdSel = +b.dataset.q; [...$('qtd').children].forEach(x => x.classList.toggle('on', x === b)); };
+function abrirGerar() {
+  if (!token()) return pedirToken('Para gerar ofertas pelo celular, adicione a chave do GitHub.');
+  if (gerando) { mostrarSheet('sh-gerar'); return; }
+  $('gerar-form').style.display = ''; $('gerar-prog').style.display = 'none';
+  mostrarSheet('sh-gerar');
+}
+let gerando = false;
+function gerar() { disparar({ quantidade: String(qtdSel) }); }
+async function disparar(inputs, titulo) {
+  gerando = true; $('fab').classList.add('girando');
+  $('gerar-form').style.display = 'none'; $('gerar-prog').style.display = '';
+  $('gerar-prog').querySelector('h3').textContent = titulo || 'Buscando ofertas…';
+  mostrarSheet('sh-gerar'); passo(0, 5);
+  const antes = new Set(D.ofertas.map(o => o.id));
+  const t0 = Date.now();
+  try {
+    const r = await fetch(`${API}/actions/workflows/ofertas.yml/dispatches`, { method:'POST', headers: hdr({ 'Content-Type':'application/json' }), body: JSON.stringify({ ref:'main', inputs }) });
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'chave do GitHub sem permissão' : 'GitHub ' + r.status);
+    let run = null;
+    while (Date.now() - t0 < 6*60e3) {
+      await new Promise(s => setTimeout(s, 5000));
+      const el = (Date.now() - t0) / 1000;
+      passo(el < 15 ? 0 : el < 45 ? 1 : el < 80 ? 2 : 3, Math.min(95, 5 + el / 1.1));
+      const rr = await fetch(`${API}/actions/workflows/ofertas.yml/runs?event=workflow_dispatch&per_page=5&t=${Date.now()}`, { headers: hdr(), cache:'no-store' });
+      const j = await rr.json();
+      run = (j.workflow_runs || []).find(x => new Date(x.created_at).getTime() >= t0 - 20000);
+      if (run && run.status === 'completed') break;
+    }
+    if (!run || run.status !== 'completed') throw new Error('demorou demais, tente atualizar daqui a pouco');
+    if (run.conclusion !== 'success') throw new Error('o robô falhou (veja a aba Actions no GitHub)');
+    passo(4, 100);
+    await new Promise(s => setTimeout(s, 1500));
+    await recarregar();
+    const chegaram = D.ofertas.filter(o => !antes.has(o.id));
+    chegaram.forEach(o => novos.add(o.id));
+    desenharTudo();
+    fecharSheets(); ir('inicio');
+    toast(inputs.apenas_relatorio ? 'Painel atualizado' : chegaram.length ? `${chegaram.length} ofertas novas! 🎉` : 'Nenhuma oferta nova passou nos filtros');
+  } catch (e) {
+    fecharSheets(); toast('Erro: ' + e.message);
+  } finally { gerando = false; $('fab').classList.remove('girando'); }
+}
+function passo(i, pct) {
+  [...$('passos').children].forEach((li, n) => { li.className = n < i ? 'feito' : n === i ? 'agora' : ''; li.querySelector('i').textContent = n < i ? '✓' : n === i ? '' : n + 1; });
+  $('barra').style.width = pct + '%';
+}
+
+// ---------- config / UI ----------
+function abrirConfig() { $('cfg-token').value = token(); $('cfg-senha').value = ls.get('ach_senha'); mostrarSheet('sh-config'); }
+function salvarConfig() { ls.set('ach_token', $('cfg-token').value.trim()); ls.set('ach_senha', $('cfg-senha').value); fecharSheets(); toast('Salvo!'); recarregar(); }
+function pedirToken(msg) { abrirConfig(); if (msg) toast(msg); }
+function mostrarSheet(id) { document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('on', s.id === id)); $('veu').classList.add('on'); }
+function fecharSheets() { document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); $('veu').classList.remove('on'); }
+function ir(v) { document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); document.querySelectorAll('.nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); scrollTo({ top: 0 }); }
+let tTimer;
+function toast(txt, acao, fn) {
+  $('toast-txt').textContent = txt; const b = $('toast-btn');
+  b.style.display = acao ? '' : 'none'; b.textContent = acao || ''; b.onclick = () => { $('toast').classList.remove('on'); fn && fn(); };
+  $('toast').classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(() => $('toast').classList.remove('on'), acao ? 4500 : 2200);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !gerando) recarregar(); });
+recarregar();
+</script>
+</body>
+</html>
