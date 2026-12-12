@@ -42,7 +42,13 @@ function pontuar(p) {
 export async function escolherOfertas(quantidade = config.produtosPorEnvio) {
   const f = config.filtros;
   const historico = lerHistorico();
-  const palavras = sortear(config.palavrasChave, config.palavrasPorEnvio);
+  // Temas escolhidos no app (docs/temas.json); se não existir, usa o config.js
+  let lista = config.palavrasChave;
+  try {
+    const t = JSON.parse(fs.readFileSync(new URL('../docs/temas.json', import.meta.url), 'utf8'));
+    if (Array.isArray(t.palavrasChave) && t.palavrasChave.length) lista = t.palavrasChave;
+  } catch {}
+  const palavras = sortear(lista, Math.min(config.palavrasPorEnvio, lista.length));
   const candidatos = new Map();
 
   for (const palavra of palavras) {

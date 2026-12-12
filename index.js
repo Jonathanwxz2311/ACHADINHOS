@@ -45,7 +45,7 @@ async function gerarLote() {
     dados.ofertas.push({
       id: p.id, lote, data: hojeISO(), nome: p.nome, preco: p.preco, desconto: p.desconto,
       nota: p.nota, vendas: p.vendas, comissao: p.comissao, imagem: p.imagem,
-      palavra: p.palavra, link, legenda: montarLegenda(p, link),
+      palavra: p.palavra, loja: p.loja || '', link, legenda: montarLegenda(p, link),
     });
     registrarEnvio(p.id, p.nome);
   }

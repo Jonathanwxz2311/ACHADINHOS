@@ -133,6 +133,47 @@ input{font:inherit}
 .nota{color:var(--mut);font-size:12.5px;line-height:1.5}
 .link-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:var(--tx);text-decoration:none;font-weight:600;font-size:14px;margin-top:12px}
 
+/* gerar botão */
+.gerar-btn{width:100%;height:58px;border-radius:18px;background:linear-gradient(135deg,#6aa2ff,#2f63f0);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 22px;box-shadow:0 10px 30px rgba(47,99,240,.35)}
+.gerar-btn svg{width:24px;height:24px}
+.gerar-btn:active{transform:scale(.98)}
+.o-top{cursor:pointer}
+
+/* detalhe */
+.det{position:fixed;inset:0;z-index:25;background:var(--bg);overflow:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(110px + var(--safe-b))}
+.det.on{transform:none}
+.det-in{max-width:480px;margin:0 auto;padding:calc(12px + var(--safe-t)) 18px 0}
+.det-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.det-bar b{font-size:16px}
+.det-img{width:100%;aspect-ratio:1;border-radius:26px;object-fit:cover;background:var(--s2);display:block}
+.det-wrap{position:relative}
+.det-wrap .chip{position:absolute;top:14px;left:14px;font-size:14px;padding:6px 12px;background:var(--red);color:#fff}
+.det-nome{font-size:20px;font-weight:650;line-height:1.3;margin:18px 0 10px}
+.det-preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.det-preco b{font-size:34px;color:var(--ac);letter-spacing:-.5px}
+.det-preco s{color:var(--mut);font-size:15px}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.det-grid .stat .v{font-size:18px}
+.det-acoes{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);padding:12px 18px calc(14px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%);display:flex;gap:8px;z-index:26}
+
+/* config */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.cat{background:var(--s1);border:1.5px solid var(--line);border-radius:18px;padding:14px;text-align:left;position:relative}
+.cat .e{font-size:24px}
+.cat b{display:block;font-size:14px;margin-top:6px}
+.cat small{color:var(--mut);font-size:11.5px}
+.cat.on{border-color:var(--ac);background:rgba(74,134,255,.1)}
+.cat.on::after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 12px;font-size:13px}
+.tag button{width:20px;height:20px;border-radius:50%;background:var(--s3);font-size:12px;line-height:20px}
+.add{display:flex;gap:8px;margin-bottom:8px}
+.add input{flex:1;height:48px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:var(--tx);padding:0 14px;outline:none}
+.add button{width:48px;height:48px;border-radius:14px;background:var(--ac);color:#fff;font-size:22px}
+.grupo{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grupo h3{margin:0 0 4px;font-size:16px}
+.grupo>p{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.45}
+
 /* nav */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));width:min(452px,calc(100% - 28px));height:72px;border-radius:26px;background:rgba(21,24,29,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:0 8px;z-index:20;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--mut);width:58px}
@@ -141,7 +182,8 @@ input{font:inherit}
 .nav button.on svg{color:var(--ac)}
 .fab{width:58px!important;height:58px;border-radius:50%;background:var(--ac)!important;color:var(--ink)!important;display:grid!important;place-items:center;margin-top:-30px;box-shadow:0 8px 28px rgba(74,134,255,.35);border:5px solid var(--bg)!important;box-sizing:content-box}
 .fab svg{width:26px!important;height:26px!important}
-.fab.girando svg{animation:spin 1s linear infinite}
+.fab.girando svg{animation:pulso 1s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(.8);opacity:.6}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* sheet */
@@ -183,13 +225,14 @@ input{font:inherit}
   <section class="view on" id="v-inicio">
     <div class="top">
       <div><h1>Achadinhos</h1><div class="sub" id="sub-inicio">Carregando…</div></div>
-      <button class="icon-btn" onclick="abrirConfig()" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="icon-btn" onclick="ir('config')" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div id="hero"></div>
     <div class="stats">
       <div class="stat"><div class="lbl">Para enviar</div><div class="v" id="st-pend">–</div></div>
       <div class="stat"><div class="lbl">Enviadas hoje</div><div class="v" id="st-hoje">–</div></div>
     </div>
+    <button class="gerar-btn" onclick="abrirGerar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 11.5v5M9.5 14h5"/></svg>Gerar novas ofertas</button>
     <div class="sec"><h2>Ofertas para enviar</h2><button onclick="recarregar(true)">↻ Atualizar</button></div>
     <div id="lista-pend"></div>
   </section>
@@ -216,6 +259,30 @@ input{font:inherit}
     <div id="lista-hist"></div>
   </section>
 
+  <!-- ============ CONFIG ============ -->
+  <section class="view" id="v-config">
+    <div class="top"><div><h1>Configurações</h1><div class="sub">Temas e acesso</div></div>
+      <button class="icon-btn" onclick="ir('inicio')" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="grupo">
+      <h3>🎯 Temas das ofertas</h3>
+      <p>Escolha o que o robô deve buscar na Shopee quando você gerar ofertas novas.</p>
+      <div class="cats" id="cats"></div>
+      <h3 style="font-size:14px;margin-bottom:8px">Palavras extras</h3>
+      <div class="tags" id="extras"></div>
+      <div class="add"><input id="nova-palavra" placeholder="Ex.: kit churrasco" onkeydown="if(event.key==='Enter')addExtra()"><button onclick="addExtra()">＋</button></div>
+      <p class="nota" id="temas-resumo" style="margin:6px 0 14px"></p>
+      <button class="btn pri" style="width:100%" onclick="salvarTemas()" id="bt-temas">Salvar temas</button>
+    </div>
+    <div class="grupo">
+      <h3>🔑 Acesso</h3>
+      <p>Fica salvo só neste celular.</p>
+      <div class="campo"><label>Chave do GitHub (para gerar ofertas e marcar "Enviei")</label><input id="cfg-token" type="password" placeholder="github_pat_…" autocomplete="off"></div>
+      <div class="campo"><label>Senha do painel de vendas</label><input id="cfg-senha" type="password" placeholder="A mesma do SENHA_PAINEL" autocomplete="off"></div>
+      <button class="btn pri" style="width:100%" onclick="salvarConfig()">Salvar acesso</button>
+      <p class="nota" style="margin-top:14px">Como criar a chave: GitHub ➜ Settings ➜ Developer settings ➜ Fine-grained tokens ➜ Generate. Repositório: só <b>ACHADINHOS</b>. Permissões: <b>Actions</b> e <b>Contents</b> como <b>Read and write</b>.</p>
+    </div>
+  </section>
+
   <!-- ============ PAINEL ============ -->
   <section class="view" id="v-painel">
     <div class="top"><div><h1>Painel Shopee</h1><div class="sub" id="sub-painel">Vendas e comissões</div></div>
@@ -229,11 +296,13 @@ input{font:inherit}
 <nav class="nav">
   <button class="on" data-v="inicio" onclick="ir('inicio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-v="datas" onclick="ir('datas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Datas</button>
-  <button class="fab" id="fab" onclick="abrirGerar()" aria-label="Gerar mais ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="fab" id="fab" onclick="abrirGerar()" aria-label="Gerar novas ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 11.5v5M9.5 14h5"/></svg></button>
   <button data-v="hist" onclick="ir('hist')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</button>
   <button data-v="painel" onclick="ir('painel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
 </nav>
 
+<div class="det" id="det"><div class="det-in" id="det-in"></div></div>
+<div class="det-acoes" id="det-acoes" style="display:none"></div>
 <div class="veu" id="veu" onclick="fecharSheets()"></div>
 
 <!-- SHEET: gerar -->
@@ -259,17 +328,6 @@ input{font:inherit}
     </ul>
     <button class="btn" style="width:100%" onclick="fecharSheets()">Fechar</button>
   </div>
-</div>
-
-<!-- SHEET: config -->
-<div class="sheet" id="sh-config">
-  <div class="alca"></div>
-  <h3>Configurações</h3>
-  <p>Fica salvo só neste celular.</p>
-  <div class="campo"><label>Chave do GitHub (para o botão ＋ e o "Enviei")</label><input id="cfg-token" type="password" placeholder="github_pat_…" autocomplete="off"></div>
-  <div class="campo"><label>Senha do painel de vendas</label><input id="cfg-senha" type="password" placeholder="A mesma do SENHA_PAINEL" autocomplete="off"></div>
-  <button class="btn pri" style="width:100%" onclick="salvarConfig()">Salvar</button>
-  <p style="margin-top:16px;font-size:12.5px">Como criar a chave: GitHub ➜ Settings ➜ Developer settings ➜ Fine-grained tokens ➜ Generate. Repositório: só <b>ACHADINHOS</b>. Permissões: <b>Actions</b> e <b>Contents</b> como <b>Read and write</b>.</p>
 </div>
 
 <div class="toast" id="toast"><span id="toast-txt"></span><button id="toast-btn"></button></div>
@@ -354,7 +412,7 @@ function cardOferta(o, opts={}) {
   const enviada = ENV[o.id];
   const antigo = o.desconto > 0 ? o.preco / (1 - o.desconto/100) : 0;
   return `<div class="card ${novos.has(o.id)?'novo':''}" id="c-${esc(o.id)}">
-    <div class="o-top">
+    <div class="o-top" onclick="abrirDetalhe('${esc(o.id)}')">
       <img class="o-img" src="${esc(o.imagem||'')}" alt="" loading="lazy" referrerpolicy="no-referrer">
       <div class="o-info">
         <div class="o-nome">${esc(o.nome)}</div>
@@ -457,7 +515,7 @@ function desenharHist() {
   for (const o of lista) {
     const dia = isoDe(new Date(ENV[o.id]));
     if (dia !== ult) { h += `<div class="h-dia">${dia === HOJE() ? 'Hoje' : fmtDia(dia, { weekday:'short', day:'numeric', month:'short' })}</div>`; ult = dia; }
-    h += `<div class="row"><img src="${esc(o.imagem||'')}" alt="" loading="lazy" referrerpolicy="no-referrer">
+    h += `<div class="row" onclick="if(!event.target.closest('button'))abrirDetalhe('${esc(o.id)}')"><img src="${esc(o.imagem||'')}" alt="" loading="lazy" referrerpolicy="no-referrer">
       <div class="t"><div>${esc(o.nome)}</div><small>Enviada às ${hora(ENV[o.id])}</small></div>
       <div class="p">${brl(o.preco)}<small>${o.desconto?'-'+Math.round(o.desconto)+'%':''}</small></div>
       <button class="mini" onclick="copiarHist('${esc(o.id)}')" aria-label="Copiar de novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>`;
@@ -589,13 +647,93 @@ function passo(i, pct) {
   $('barra').style.width = pct + '%';
 }
 
+// ---------- DETALHE DO PRODUTO ----------
+let detId = null;
+function abrirDetalhe(id) {
+  const o = D.ofertas.find(x => x.id === id); if (!o) return;
+  detId = id;
+  const enviada = ENV[o.id];
+  const antigo = o.desconto > 0 ? o.preco / (1 - o.desconto/100) : 0;
+  const ganho = o.preco * (o.comissao || 0);
+  const vend = o.vendas >= 1000 ? `+${Math.floor(o.vendas/1000)} mil` : (o.vendas || 0);
+  $('det-in').innerHTML = `
+    <div class="det-bar"><button class="icon-btn" onclick="fecharDetalhe()" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><b>Detalhes do produto</b><a class="icon-btn" href="${esc(o.link)}" target="_blank" rel="noopener" style="color:var(--tx)" aria-label="Abrir na Shopee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+    <div class="det-wrap"><img class="det-img" src="${esc(o.imagem||'')}" alt="" referrerpolicy="no-referrer">${o.desconto?`<span class="chip">-${Math.round(o.desconto)}% OFF</span>`:''}</div>
+    <div class="det-nome">${esc(o.nome)}</div>
+    <div class="det-preco"><b>${brl(o.preco)}</b>${antigo?`<s>${brl(antigo)}</s>`:''}</div>
+    <div class="det-grid">
+      <div class="stat"><div class="lbl">Avaliação</div><div class="v">⭐ ${(o.nota||0).toFixed(1).replace('.',',')}</div></div>
+      <div class="stat"><div class="lbl">Vendidos</div><div class="v">${vend}</div></div>
+      <div class="stat"><div class="lbl">Sua comissão</div><div class="v">${((o.comissao||0)*100).toFixed(1).replace('.',',')}%</div></div>
+      <div class="stat"><div class="lbl">Você ganha por venda</div><div class="v" style="color:var(--ac)">~${brl(ganho)}</div></div>
+      <div class="stat"><div class="lbl">Tema da busca</div><div class="v" style="font-size:15px">${esc(o.palavra||'–')}</div></div>
+      <div class="stat"><div class="lbl">${enviada?'Enviada em':'Gerada em'}</div><div class="v" style="font-size:15px">${enviada ? new Date(enviada).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : fmtDia(o.data,{day:'2-digit',month:'2-digit'})}</div></div>
+      ${o.loja?`<div class="stat" style="grid-column:1/-1"><div class="lbl">Loja</div><div class="v" style="font-size:15px">🏪 ${esc(o.loja)}</div></div>`:''}
+    </div>
+    <div class="sec"><h2>Legenda pronta</h2>${enviada?'<span class="chip gray">✓ já enviada</span>':''}</div>
+    <div class="legenda aberta">${previa(o.legenda)}</div>
+    <div class="campo" style="margin-top:14px"><label>Seu link de afiliado</label><input readonly value="${esc(o.link)}" onclick="this.select()"></div>`;
+  $('det-acoes').innerHTML = `
+    <button class="btn pri" onclick="copiar('${esc(o.id)}', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar legenda</button>
+    ${enviada ? `<button class="btn" onclick="desfazer('${esc(o.id)}').then(()=>abrirDetalhe('${esc(o.id)}'))">↩︎ Desfazer</button>`
+              : `<button class="btn" onclick="marcar('${esc(o.id)}').then(()=>fecharDetalhe())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Enviei</button>`}`;
+  $('det').scrollTop = 0; $('det').classList.add('on'); $('det-acoes').style.display = 'flex';
+  history.pushState({ det: 1 }, '');
+}
+function fecharDetalhe(viaVoltar) { $('det').classList.remove('on'); $('det-acoes').style.display = 'none'; detId = null; if (!viaVoltar && history.state?.det) history.back(); }
+addEventListener('popstate', () => { if ($('det').classList.contains('on')) fecharDetalhe(true); });
+
+// ---------- TEMAS ----------
+const CATS = {
+  natal:      { e:'🎄', n:'Natal', p:['decoração natal','enfeites natal','pisca pisca led','arvore de natal','toalha mesa natal','presente natal','luzes natalinas'] },
+  casa:       { e:'🏠', n:'Casa e decoração', p:['decoração casa','tapete','cortina','jogo de cama','luminaria led','porta retrato','almofada'] },
+  utilidades: { e:'🧺', n:'Utilidades domésticas', p:['organizador','potes hermeticos','organizador cozinha','escorredor','cabide','organizador banheiro','limpeza casa','mop'] },
+  cozinha:    { e:'🍳', n:'Cozinha', p:['utensilios cozinha','air fryer acessorios','panela','garrafa termica','formas silicone','faqueiro'] },
+  beleza:     { e:'💄', n:'Beleza', p:['skincare','maquiagem','perfume','escova secadora','kit pinceis maquiagem'] },
+  tech:       { e:'🎧', n:'Eletrônicos', p:['fone bluetooth','smartwatch','carregador','caixa de som bluetooth','suporte celular'] },
+  pet:        { e:'🐶', n:'Pet', p:['cama pet','brinquedo pet','comedouro pet','arranhador gato'] },
+  infantil:   { e:'🧸', n:'Infantil', p:['brinquedo','brinquedo educativo','roupa infantil','mochila infantil'] },
+  fitness:    { e:'💪', n:'Fitness', p:['garrafa academia','elastico exercicio','tapete yoga','corda de pular'] },
+  moda:       { e:'👗', n:'Moda e acessórios', p:['bolsa feminina','tenis','relogio','oculos de sol'] },
+  anonovo:    { e:'🥂', n:'Ano Novo', p:['decoração ano novo','taça','roupa branca','balões dourados'] },
+  aulas:      { e:'📚', n:'Volta às aulas', p:['estojo','mochila escolar','caderno','material escolar'] },
+};
+let TEMAS = { categorias: [], extras: [] };
+async function carregarTemas() {
+  try { const t = await lerArquivo('docs/temas.json'); if (t.json) TEMAS = { categorias: t.json.categorias || [], extras: t.json.extras || [] }; } catch {}
+  desenharTemas();
+}
+function desenharTemas() {
+  $('cats').innerHTML = Object.entries(CATS).map(([k,c]) => `<button class="cat ${TEMAS.categorias.includes(k)?'on':''}" onclick="togCat('${k}')"><span class="e">${c.e}</span><b>${c.n}</b><small>${c.p.slice(0,3).join(', ')}…</small></button>`).join('');
+  $('extras').innerHTML = TEMAS.extras.length ? TEMAS.extras.map((w,i) => `<span class="tag">${esc(w)}<button onclick="TEMAS.extras.splice(${i},1);desenharTemas()">✕</button></span>`).join('') : '<span class="nota">Nenhuma ainda. Adicione produtos específicos abaixo.</span>';
+  const n = palavrasTemas().length;
+  $('temas-resumo').textContent = n ? `${n} palavras-chave no total · o robô sorteia algumas a cada busca` : 'Escolha pelo menos um tema.';
+}
+function togCat(k) { const i = TEMAS.categorias.indexOf(k); i < 0 ? TEMAS.categorias.push(k) : TEMAS.categorias.splice(i, 1); desenharTemas(); }
+function addExtra() { const v = $('nova-palavra').value.trim().toLowerCase(); if (!v) return; if (!TEMAS.extras.includes(v)) TEMAS.extras.push(v); $('nova-palavra').value = ''; desenharTemas(); }
+function palavrasTemas() { return [...new Set([...TEMAS.categorias.flatMap(k => CATS[k]?.p || []), ...TEMAS.extras])]; }
+async function salvarTemas() {
+  if (!token()) return pedirToken('Para salvar os temas, adicione a chave do GitHub.');
+  const palavras = palavrasTemas(); if (!palavras.length) return toast('Escolha pelo menos um tema');
+  const bt = $('bt-temas'); bt.textContent = 'Salvando…';
+  try {
+    const atual = await lerArquivo('docs/temas.json');
+    const conteudo = JSON.stringify({ ...TEMAS, palavrasChave: palavras }, null, 1);
+    const bytes = new TextEncoder().encode(conteudo); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+    const r = await fetch(`${API}/contents/docs/temas.json`, { method:'PUT', headers: hdr({ 'Content-Type':'application/json' }), body: JSON.stringify({ message:'Atualiza temas das ofertas', content: btoa(bin), sha: atual.sha || undefined }) });
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    toast('Temas salvos! As próximas ofertas seguem esses temas.');
+  } catch (e) { toast('Erro ao salvar: ' + e.message); }
+  bt.textContent = 'Salvar temas';
+}
+
 // ---------- config / UI ----------
-function abrirConfig() { $('cfg-token').value = token(); $('cfg-senha').value = ls.get('ach_senha'); mostrarSheet('sh-config'); }
-function salvarConfig() { ls.set('ach_token', $('cfg-token').value.trim()); ls.set('ach_senha', $('cfg-senha').value); fecharSheets(); toast('Salvo!'); recarregar(); }
-function pedirToken(msg) { abrirConfig(); if (msg) toast(msg); }
+function abrirConfig() { ir('config'); }
+function salvarConfig() { ls.set('ach_token', $('cfg-token').value.trim()); ls.set('ach_senha', $('cfg-senha').value); toast('Salvo!'); recarregar(); }
+function pedirToken(msg) { ir('config'); if (msg) toast(msg); setTimeout(() => $('cfg-token').focus(), 300); }
 function mostrarSheet(id) { document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('on', s.id === id)); $('veu').classList.add('on'); }
 function fecharSheets() { document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); $('veu').classList.remove('on'); }
-function ir(v) { document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); document.querySelectorAll('.nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); scrollTo({ top: 0 }); }
+function ir(v) { if (v === 'config') { $('cfg-token').value = token(); $('cfg-senha').value = ls.get('ach_senha'); carregarTemas(); } if ($('det').classList.contains('on')) fecharDetalhe(); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); document.querySelectorAll('.nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); scrollTo({ top: 0 }); }
 let tTimer;
 function toast(txt, acao, fn) {
   $('toast-txt').textContent = txt; const b = $('toast-btn');
