@@ -26,10 +26,16 @@ export default {
   // Palavras-chave que o robô usa para buscar ofertas na Shopee.
   // A cada envio ele sorteia algumas. Coloque o nicho do seu grupo.
   palavrasChave: [
-    'organizador', 'cozinha', 'utensilios cozinha', 'fone bluetooth',
-    'smartwatch', 'skincare', 'maquiagem', 'perfume', 'tenis',
-    'garrafa termica', 'luminaria led', 'carregador', 'mochila',
-    'brinquedo', 'fitness', 'pet', 'decoração casa', 'air fryer acessorios',
+    // Natal
+    'decoração natal', 'enfeites natal', 'pisca pisca led', 'arvore de natal',
+    'toalha mesa natal', 'presente natal', 'luzes natalinas',
+    // Casa e decoração
+    'decoração casa', 'organizador', 'tapete', 'cortina', 'jogo de cama',
+    'luminaria led', 'porta retrato', 'almofada',
+    // Utilidades domésticas
+    'utensilios cozinha', 'potes hermeticos', 'organizador cozinha',
+    'air fryer acessorios', 'escorredor', 'panela', 'garrafa termica',
+    'limpeza casa', 'mop', 'cabide', 'organizador banheiro',
   ],
 
   // Quantas palavras-chave sortear por envio

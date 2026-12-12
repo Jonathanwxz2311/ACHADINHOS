@@ -15,11 +15,16 @@ function encurtarNome(nome, max = 90) {
   return limpo.length > max ? limpo.slice(0, max - 1).trim() + '…' : limpo;
 }
 
-function saudacao(horario) {
-  const h = horario ? Number(horario.split(':')[0]) : Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hour12: false }));
-  if (h < 12) return escolher(['☀️ *Bom dia!* Começando o dia com achadinho:', '☕ *Bom dia, gente!* Olha esse achado:', '🌅 *Achadinho da manhã!*']);
-  if (h < 18) return escolher(['🔥 *ACHADINHO DO DIA* 🔥', '👀 *Olha o que eu achei hoje!*', '⚡ *Oferta relâmpago no radar!*']);
-  return escolher(['🌙 *Achadinho da noite!*', '🛋️ *Pra comprar no sofá:*', '✨ *Último achado do dia, corre!*']);
+function saudacao() {
+  return escolher([
+    '🔥 *ACHADINHO DO DIA* 🔥',
+    '👀 *Olha o que eu achei!*',
+    '⚡ *Oferta no radar!*',
+    '🏠 *Achadinho pra casa!*',
+    '✨ *Achado imperdível!*',
+    '🛒 *Vale a pena conferir:*',
+    '💡 *Achadinho útil!*',
+  ]);
 }
 
 const chamadasDesconto = ['💥 Tá com *{d}% OFF*!', '📉 Baixou *{d}%*!', '🏷️ Desconto de *{d}%*!'];
