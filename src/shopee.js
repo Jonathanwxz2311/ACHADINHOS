@@ -55,7 +55,14 @@ query Ofertas($keyword: String, $sortType: Int, $page: Int, $limit: Int) {
 
 // sortType: 1 = relevância, 2 = mais vendidos, 5 = maior comissão
 export async function buscarOfertas(keyword, { sortType = 2, limit = 50 } = {}) {
-  const data = await chamarApi(QUERY_OFERTAS, { keyword, sortType, page: 1, limit });
+  let data;
+  for (let tentativa = 1; tentativa <= 3; tentativa++) {
+    try { data = await chamarApi(QUERY_OFERTAS, { keyword, sortType, page: 1, limit }); break; }
+    catch (e) {
+      if (tentativa === 3 || !/10000|System Error/.test(e.message)) throw e;
+      await new Promise((r) => setTimeout(r, 2500 * tentativa));
+    }
+  }
   return (data?.productOfferV2?.nodes || []).map((p) => ({
     id: String(p.itemId),
     nome: p.productName,
@@ -73,7 +80,7 @@ export async function buscarOfertas(keyword, { sortType = 2, limit = 50 } = {}) 
 
 // Gera link curto de afiliado com subId (para saber de qual horário veio a venda)
 const MUT_LINK = `
-mutation Link($originUrl: String!, $subIds: [String]) {
+mutation Link($originUrl: String!, $subIds: [String!]) {
   generateShortLink(input: { originUrl: $originUrl, subIds: $subIds }) { shortLink }
 }`;
 
