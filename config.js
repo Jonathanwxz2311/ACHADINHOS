@@ -51,8 +51,8 @@ export default {
     comissaoMinima: 0.03,   // 0.03 = 3%
   },
 
-  // Não repetir o mesmo produto antes de X dias
-  diasSemRepetir: 15,
+  // Repetir produto depois de X dias (0 = NUNCA repetir)
+  diasSemRepetir: 0,
 
   // Rodapé de todas as mensagens (deixe '' para não usar)
   rodape: '⚠️ _Preço e estoque podem mudar a qualquer momento._',

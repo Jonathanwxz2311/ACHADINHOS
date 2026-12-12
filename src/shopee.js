@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 
 const ENDPOINT = 'https://open-api.affiliate.shopee.com.br/graphql';
 
-async function chamarApi(query, variables = {}) {
+export async function chamarApi(query, variables = {}) {
   const appId = process.env.SHOPEE_APP_ID;
   const secret = process.env.SHOPEE_SECRET;
   if (!appId || !secret) throw new Error('Preencha SHOPEE_APP_ID e SHOPEE_SECRET no arquivo .env');
@@ -54,10 +54,10 @@ query Ofertas($keyword: String, $sortType: Int, $page: Int, $limit: Int) {
 }`;
 
 // sortType: 1 = relevância, 2 = mais vendidos, 5 = maior comissão
-export async function buscarOfertas(keyword, { sortType = 2, limit = 50 } = {}) {
+export async function buscarOfertas(keyword, { sortType = 2, limit = 50, page = 1 } = {}) {
   let data;
   for (let tentativa = 1; tentativa <= 3; tentativa++) {
-    try { data = await chamarApi(QUERY_OFERTAS, { keyword, sortType, page: 1, limit }); break; }
+    try { data = await chamarApi(QUERY_OFERTAS, { keyword, sortType, page, limit }); break; }
     catch (e) {
       if (tentativa === 3 || !/10000|System Error/.test(e.message)) throw e;
       await new Promise((r) => setTimeout(r, 2500 * tentativa));

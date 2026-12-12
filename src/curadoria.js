@@ -9,16 +9,20 @@ function lerHistorico() {
   try { return JSON.parse(fs.readFileSync(ARQ_HISTORICO, 'utf8')); } catch { return {}; }
 }
 
-export function registrarEnvio(id) {
+const chaveNome = (nome = '') => 'n:' + nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 45);
+
+export function registrarEnvio(id, nome) {
   const h = lerHistorico();
   h[id] = Date.now();
+  if (nome) h[chaveNome(nome)] = Date.now();
   fs.mkdirSync(new URL('../data/', import.meta.url), { recursive: true });
   fs.writeFileSync(ARQ_HISTORICO, JSON.stringify(h, null, 2));
 }
 
-function jaEnviadoRecentemente(id, historico) {
-  const quando = historico[id];
+function jaEnviadoRecentemente(id, historico, nome) {
+  const quando = historico[id] || (nome && historico[chaveNome(nome)]);
   if (!quando) return false;
+  if (!config.diasSemRepetir || config.diasSemRepetir <= 0) return true; // 0 = nunca repetir
   return Date.now() - quando < config.diasSemRepetir * 24 * 60 * 60 * 1000;
 }
 
@@ -44,7 +48,7 @@ export async function escolherOfertas(quantidade = config.produtosPorEnvio) {
   for (const palavra of palavras) {
     await new Promise((r) => setTimeout(r, 2000)); // pausa entre buscas para a Shopee não recusar
     try {
-      const ofertas = await buscarOfertas(palavra, { sortType: 2 });
+      const ofertas = await buscarOfertas(palavra, { sortType: 2, page: 1 + Math.floor(Math.random() * 3) });
       for (const p of ofertas) {
         const ok =
           p.link &&
@@ -54,7 +58,7 @@ export async function escolherOfertas(quantidade = config.produtosPorEnvio) {
           p.preco >= f.precoMinimo &&
           p.preco <= f.precoMaximo &&
           p.comissao >= f.comissaoMinima &&
-          !jaEnviadoRecentemente(p.id, historico);
+          !jaEnviadoRecentemente(p.id, historico, p.nome);
         if (ok) candidatos.set(p.id, { ...p, palavra, pontos: pontuar(p) });
       }
     } catch (e) {
