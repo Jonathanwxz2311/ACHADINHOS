@@ -1,0 +1,81 @@
+// Escolhe as melhores ofertas e evita repetir produtos
+import fs from 'node:fs';
+import config from '../config.js';
+import { buscarOfertas } from './shopee.js';
+
+const ARQ_HISTORICO = new URL('../data/enviados.json', import.meta.url);
+
+function lerHistorico() {
+  try { return JSON.parse(fs.readFileSync(ARQ_HISTORICO, 'utf8')); } catch { return {}; }
+}
+
+export function registrarEnvio(id) {
+  const h = lerHistorico();
+  h[id] = Date.now();
+  fs.mkdirSync(new URL('../data/', import.meta.url), { recursive: true });
+  fs.writeFileSync(ARQ_HISTORICO, JSON.stringify(h, null, 2));
+}
+
+function jaEnviadoRecentemente(id, historico) {
+  const quando = historico[id];
+  if (!quando) return false;
+  return Date.now() - quando < config.diasSemRepetir * 24 * 60 * 60 * 1000;
+}
+
+function sortear(lista, n) {
+  return [...lista].sort(() => Math.random() - 0.5).slice(0, n);
+}
+
+// Nota de 0 a ~100 para ranquear: desconto, vendas, avaliação e comissão
+function pontuar(p) {
+  const pDesconto = Math.min(p.desconto, 70);                 // até 70
+  const pVendas = Math.min(Math.log10(p.vendas + 1) * 6, 30); // até ~30
+  const pNota = (p.nota - 4) * 20;                            // até 20
+  const pComissao = Math.min(p.comissao * 100, 20);           // até 20
+  return pDesconto + pVendas + pNota + pComissao;
+}
+
+export async function escolherOfertas(quantidade = config.produtosPorEnvio) {
+  const f = config.filtros;
+  const historico = lerHistorico();
+  const palavras = sortear(config.palavrasChave, config.palavrasPorEnvio);
+  const candidatos = new Map();
+
+  for (const palavra of palavras) {
+    try {
+      const ofertas = await buscarOfertas(palavra, { sortType: 2 });
+      for (const p of ofertas) {
+        const ok =
+          p.link &&
+          p.nota >= f.notaMinima &&
+          p.vendas >= f.vendasMinimas &&
+          p.desconto >= f.descontoMinimo &&
+          p.preco >= f.precoMinimo &&
+          p.preco <= f.precoMaximo &&
+          p.comissao >= f.comissaoMinima &&
+          !jaEnviadoRecentemente(p.id, historico);
+        if (ok) candidatos.set(p.id, { ...p, palavra, pontos: pontuar(p) });
+      }
+    } catch (e) {
+      console.error(`Falha ao buscar "${palavra}":`, e.message);
+    }
+  }
+
+  const ranqueados = [...candidatos.values()].sort((a, b) => b.pontos - a.pontos);
+  // Pega produtos de palavras diferentes para variar o conteúdo
+  const escolhidos = [];
+  const usadas = new Set();
+  for (const p of ranqueados) {
+    if (escolhidos.length >= quantidade) break;
+    if (usadas.has(p.palavra) && ranqueados.length > quantidade * 2) continue;
+    escolhidos.push(p);
+    usadas.add(p.palavra);
+  }
+  for (const p of ranqueados) {
+    if (escolhidos.length >= quantidade) break;
+    if (!escolhidos.includes(p)) escolhidos.push(p);
+  }
+
+  console.log(`Palavras: ${palavras.join(', ')} | candidatos: ${candidatos.size} | escolhidos: ${escolhidos.length}`);
+  return escolhidos;
+}
