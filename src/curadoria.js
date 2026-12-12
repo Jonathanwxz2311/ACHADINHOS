@@ -48,7 +48,9 @@ export async function escolherOfertas(quantidade = config.produtosPorEnvio) {
   for (const palavra of palavras) {
     await new Promise((r) => setTimeout(r, 2000)); // pausa entre buscas para a Shopee não recusar
     try {
-      const ofertas = await buscarOfertas(palavra, { sortType: 2, page: 1 + Math.floor(Math.random() * 3) });
+      const pagina = 1 + Math.floor(Math.random() * 3);
+      const ofertas = await buscarOfertas(palavra, { sortType: 2, page: pagina })
+        .catch(() => (pagina > 1 ? buscarOfertas(palavra, { sortType: 2, page: 1 }) : Promise.reject(new Error('busca falhou'))));
       for (const p of ofertas) {
         const ok =
           p.link &&

@@ -2,9 +2,9 @@
 import crypto from 'node:crypto';
 import { chamarApi } from './shopee.js';
 
-const QUERY = `
-query Rel($inicio: Int64, $fim: Int64, $scrollId: String) {
-  conversionReport(purchaseTimeStart: $inicio, purchaseTimeEnd: $fim, limit: 500, scrollId: $scrollId) {
+const QUERY = (inicio, fim, scrollId) => `
+{
+  conversionReport(purchaseTimeStart: ${inicio}, purchaseTimeEnd: ${fim}, limit: 500${scrollId ? `, scrollId: "${scrollId}"` : ''}) {
     nodes {
       purchaseTime
       clickTime
@@ -38,7 +38,7 @@ export async function buscarRelatorio(dias = 60) {
   const conversoes = [];
   let scrollId = null;
   for (let pagina = 0; pagina < 20; pagina++) {
-    const data = await chamarApi(QUERY, { inicio, fim, scrollId });
+    const data = await chamarApi(QUERY(inicio, fim, scrollId));
     const r = data?.conversionReport;
     for (const c of r?.nodes || []) {
       const itens = [];
